@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Geetika Kapil — Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #f5f5f0;
+  --surface: #ededea;
+  --surface2: #e4e4e0;
+  --border: #d0d0c8;
+  --accent: #4f46e5;
+  --accent2: #e5466b;
+  --accent3: #0d9e72;
+  --text: #1a1a2e;
+  --muted: #6b6b80;
+  --card: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.2rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(245,245,240,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.1; }
+.orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; animation: float 8s ease-in-out infinite; }
+.orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; left: 200px; animation: float 10s ease-in-out infinite reverse; }
+.orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 60%; animation: float 12s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+.hero-content { max-width: 800px; position: relative; z-index: 1; }
+.hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--accent3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
+.hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent3); }
+
+h1 { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s; }
+h1 .line2 { color: var(--accent); }
+h1 .line3 { -webkit-text-stroke: 2px var(--accent); color: transparent; }
+
+.hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.7; opacity: 0; animation: fadeUp 0.6s ease forwards 0.6s; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease forwards 0.8s; }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 0.82rem; letter-spacing: 0.05em; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: #4338ca; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,70,229,0.3); }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); opacity: 0; animation: fadeUp 0.6s ease forwards 1s; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--text); line-height: 1; }
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+.section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--accent); opacity: 0.4; }
+h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1.1; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+.skill-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(79,70,229,0.12); }
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-card:nth-child(2)::before { background: var(--accent2); }
+.skill-card:nth-child(2):hover { border-color: var(--accent2); box-shadow: 0 8px 30px rgba(229,70,107,0.12); }
+.skill-card:nth-child(3)::before { background: var(--accent3); }
+.skill-card:nth-child(3):hover { border-color: var(--accent3); box-shadow: 0 8px 30px rgba(13,158,114,0.12); }
+.skill-card:nth-child(4)::before { background: #f59e0b; }
+.skill-card:nth-child(4):hover { border-color: #f59e0b; }
+.skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.skill-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 1rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; color: var(--muted); letter-spacing: 0.03em; }
+
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+.exp-item { padding-left: 2.5rem; margin-bottom: 3.5rem; position: relative; opacity: 0; transform: translateX(-10px); transition: all 0.5s; }
+.exp-item.visible { opacity: 1; transform: translateX(0); }
+.exp-item::before { content: ''; position: absolute; left: -4px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+.exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+.exp-company { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+.exp-date { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); background: rgba(79,70,229,0.08); padding: 0.2rem 0.7rem; border-radius: 3px; white-space: nowrap; }
+.exp-role { font-size: 0.9rem; color: var(--accent3); font-style: italic; margin-bottom: 1rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.exp-bullets li { font-size: 0.9rem; color: var(--muted); padding-left: 1.2rem; position: relative; line-height: 1.6; }
+.exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.15rem; }
+.exp-bullets li strong { color: var(--text); }
+
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: all 0.3s; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.edu-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(79,70,229,0.12); }
+.edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+.edu-school { font-size: 0.88rem; color: var(--accent3); margin-bottom: 0.3rem; }
+.edu-meta { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+
+.contact-wrapper { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 4rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.contact-wrapper::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center top, rgba(79,70,229,0.05) 0%, transparent 70%); pointer-events: none; }
+.contact-email { font-family: 'Syne', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; color: var(--text); text-decoration: none; display: block; margin: 1.5rem 0; transition: color 0.2s; }
+.contact-email:hover { color: var(--accent); }
+.contact-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+.contact-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); text-decoration: none; padding: 0.6rem 1.2rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; letter-spacing: 0.05em; background: var(--bg); }
+.contact-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+.divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); max-width: 1200px; margin: 0 auto; }
+
+footer { text-align: center; padding: 2rem 4rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section { padding: 4rem 1.5rem; }
+  .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .contact-wrapper { padding: 2rem 1.5rem; }
+  footer { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Geetika Kapil</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1>
+      Backend<br>
+      <span class="line2">Software</span><br>
+      <span class="line3">Engineer.</span>
+    </h1>
+    <p class="hero-desc">6+ years building scalable distributed systems with Java 17 &amp; Spring Boot. Specialized in microservices, AWS cloud infrastructure, and production reliability engineering.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch &rarr;</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">6<span>+</span></div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Companies</div></div>
+      <div><div class="stat-num">40<span>%</span></div><div class="stat-label">API Perf Improvement</div></div>
+      <div><div class="stat-num">50<span>%</span></div><div class="stat-label">MTTR Reduction</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">&#9749;</div>
+      <div class="skill-title">Java Stack</div>
+      <div class="skill-tags">
+        <span class="tag">Java 11/17</span><span class="tag">Spring Boot</span><span class="tag">Spring MVC</span>
+        <span class="tag">Spring Security</span><span class="tag">Hibernate/JPA</span><span class="tag">Maven</span>
+        <span class="tag">Gradle</span><span class="tag">JUnit 5</span><span class="tag">Mockito</span><span class="tag">JaCoCo</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">&#9729;</div>
+      <div class="skill-title">Cloud &amp; Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag">AWS ECS</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span>
+        <span class="tag">SQS</span><span class="tag">CloudWatch</span><span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span><span class="tag">Kafka</span><span class="tag">gRPC</span><span class="tag">Airflow</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">&#128444;</div>
+      <div class="skill-title">Databases &amp; Caching</div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">DynamoDB</span>
+        <span class="tag">Redis</span><span class="tag">Elasticache</span><span class="tag">HikariCP</span>
+        <span class="tag">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">&#129302;</div>
+      <div class="skill-title">AI / ML &amp; Other</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span>
+        <span class="tag">Scikit-learn</span><span class="tag">ML Pipelines</span>
+        <span class="tag">React</span><span class="tag">C#/.NET</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2>Work Experience</h2>
+  <div class="timeline">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">CommuteAir (United Express Partner)</div>
+        <div class="exp-date">Feb 2023 &mdash; Present</div>
+      </div>
+      <div class="exp-role">Software Engineer &ndash; Backend &middot; Remote</div>
+      <ul class="exp-bullets">
+        <li>Built <strong>Java 17/Spring Boot microservices</strong> powering flight crew scheduling for <strong>2,000+ crew members</strong> across 10+ time zones.</li>
+        <li>Improved <strong>REST API performance by 40%</strong> through Redis (Elasticache) caching, Spring @Async, and MySQL query optimization.</li>
+        <li>Reduced <strong>MTTR by 50%</strong> as primary on-call engineer via SLF4J/Logback structured logging and CloudWatch dashboards.</li>
+        <li>Maintained <strong>85%+ test coverage</strong> using JUnit 5 and Mockito across all Spring Boot services.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Amazon, Inc.</div>
+        <div class="exp-date">Jun &mdash; Aug 2022</div>
+      </div>
+      <div class="exp-role">Software Engineer Intern &ndash; Alexa &middot; Santa Barbara, CA</div>
+      <ul class="exp-bullets">
+        <li>Migrated Java-based pipelines to <strong>Apache Airflow DAGs</strong>, reducing pipeline failure rate by <strong>60%</strong>.</li>
+        <li>Built event-driven integrations using <strong>AWS Lambda (Java runtime) and SQS</strong> for real-time Alexa voice feature workflows.</li>
+        <li>Implemented CloudWatch monitoring and SNS alerting, reducing undetected failures from hours to minutes.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Lupin, Ltd.</div>
+        <div class="exp-date">Mar &mdash; Sep 2019</div>
+      </div>
+      <div class="exp-role">Software Engineer &middot; Mumbai, India</div>
+      <ul class="exp-bullets">
+        <li>Reduced API response times by <strong>35%</strong> optimizing Java 8/Spring Boot services with HikariCP and SQL tuning.</li>
+        <li>Increased test coverage by <strong>40%</strong> with Mockito-based mocks for downstream services using JUnit 4 and JWebUnit.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Ingram Micro SSC Pvt Ltd</div>
+        <div class="exp-date">Jul 2016 &mdash; Oct 2018</div>
+      </div>
+      <div class="exp-role">Software Developer &middot; Mumbai, India</div>
+      <ul class="exp-bullets">
+        <li>Designed reusable <strong>Java/Spring Boot frameworks</strong> adopted across 5+ enterprise apps, cutting setup time by 25%.</li>
+        <li>Reduced high-volume transaction latency by <strong>45%</strong> via SQL optimization and Spring Batch ETL tuning.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education">
+  <div class="section-label">Academic background</div>
+  <h2>Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">M.S. Computer Software Engineering</div>
+      <div class="edu-school">San Jose State University, CA</div>
+      <div class="edu-meta">Jan 2021 &mdash; Oct 2022 &middot; GPA 3.58/4.0</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.E. Computer Engineering</div>
+      <div class="edu-school">University of Mumbai, India</div>
+      <div class="edu-meta">Graduated Jun 2016 &middot; GPA 7.53/10</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2>Let's Connect</h2>
+  <div class="contact-wrapper">
+    <p style="color:var(--muted); font-size:0.95rem;">Open to Backend / Java Engineering roles. Feel free to reach out.</p>
+    <a href="mailto:geetika@email.com" class="contact-email">geetika@email.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/geetika-kapil-21972365/" target="_blank" class="contact-link">&#8599; LinkedIn</a>
+      <a href="https://github.com/kapilgeet123" target="_blank" class="contact-link">&#8599; GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by Geetika Kapil &middot; San Jose, CA &middot; 2024</p>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.exp-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
